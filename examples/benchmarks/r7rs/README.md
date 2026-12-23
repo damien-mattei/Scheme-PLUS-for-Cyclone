@@ -8,12 +8,12 @@ same. In Scheme+ it is written as usual: infix, square brackets, `<+` and `:=`, 
 The table gives the times in ms, the ratio Scheme / Scheme+ (greater than 1: Scheme+ is faster) and the geometric mean of the ratios. Each
 program checks its result.
 
-With Cyclone 0.36.0 `fft+` gives a wrong result. The code converted by Scheme+ is right: the optimizer of Cyclone moves a `vector-ref` after a
-`vector-set!` when the same vector is reached through two different expressions. In plain Scheme, with `m` a vector of vectors,
+**Both versions are compiled without the optimizations of Cyclone (option `-O0`).** With them, `fft+` gives a wrong result in Cyclone 0.36.0. The
+code converted by Scheme+ is right: the optimizer of Cyclone moves a `vector-ref` after a `vector-set!` when the same vector is reached through two different expressions. In plain Scheme, with `m` a vector of vectors,
 
     (let ((x (vector-ref (vector-ref m i) j))) (vector-set! (vector-ref m i) j 100) (+ x x))
 
-uses the new value 100 instead of the old one; with the option `-O0` of Cyclone the result is right.
+uses the new value 100 instead of the old one. With `-O0` the twenty-four programs give the right result; they are 1.2 to 2.7 times slower.
 
 ## Origin
 

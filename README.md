@@ -66,6 +66,13 @@ Cyclone) , then compiled :</p>
 program.scm</code>) and other options if they are given (<code>-COPT -O1</code> for a faster compilation) ; it writes only the
 errors , and its exit code is 1 when the C compiler fails (0 with cyclone). A small program is converted and compiled in one
 or two seconds. The executable program , of about 5 MB , does not need the directory of Scheme+ nor Cyclone to run.</p>
+<p><b>A defect of Cyclone 0.36.0</b> : its optimizer can move the reading of an element of a vector after a <code>vector-set!</code> on the
+same vector , and the program then gives a wrong result , without any error. It happens in plain Scheme , and in Scheme+ with the type
+annotation (<code>ANNOTATION-ON</code>). The option <b>-O0</b> of Cyclone (no optimization) avoids it , the program is then slower :</p>
+<pre>
+&lt;dir&gt;/cyclone+ program.scm -O0
+</pre>
+<p>An example is in the <a href="examples/benchmarks/r7rs/README.md">README of the R7RS benchmarks</a> , that are compiled with this option.</p>
 <p>The options of the parser : <b>--verbose</b> , <b>--help</b> , <b>-I directory</b> (the libraries of the program) ,
 <b>--prefix</b> (the program in prefix Scheme with the macros not expanded , to read it). The comments are not copied into the
 converted file. The parser gives , before the expansion of the macros , the same code as the parser of Racket

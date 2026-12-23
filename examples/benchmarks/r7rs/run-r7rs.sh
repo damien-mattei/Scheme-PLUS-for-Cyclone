@@ -16,7 +16,7 @@ while getopts r:n o; do case $o in r) rounds=$OPTARG ;; n) build=no ;; *) exit 1
 shift $((OPTIND - 1))
 names=${*:-fib tak nqueens primes quicksort puzzle mbrot pnpoly ray deriv fft gauss}
 prepare() { :; }
-build_program() { "$R/curly-infix2prefix4cyclone" "$B/$1.scm" > "$T/$1.scm" && "$R/cyclone+" "$T/$1.scm"; }
+build_program() { "$R/curly-infix2prefix4cyclone" "$B/$1.scm" > "$T/$1.scm" && "$R/cyclone+" "$T/$1.scm" -O0; } # -O0 : see README.md
 run_program() { "$T/$1"; }
 mkdir -p "$T"
 if [ $build = yes ]; then
