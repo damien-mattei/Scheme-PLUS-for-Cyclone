@@ -1,0 +1,6 @@
+#!/bin/bash
+# The parser of Scheme+ for Cyclone : curly-infix2prefix4cyclone [--verbose] [--prefix] [-I directory] program+.scm > program.scm
+# It runs lib/curly-infix2prefix4cyclone , compiled by make
+export SCHEME_PLUS_CYCLONE_HOME=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+[ -x "$SCHEME_PLUS_CYCLONE_HOME/lib/curly-infix2prefix4cyclone" ] || { echo "curly-infix2prefix4cyclone : run make in $SCHEME_PLUS_CYCLONE_HOME before" >&2; exit 1; }
+exec "$SCHEME_PLUS_CYCLONE_HOME/lib/curly-infix2prefix4cyclone" "$@"
